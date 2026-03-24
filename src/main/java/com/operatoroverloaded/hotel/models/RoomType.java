@@ -60,11 +60,11 @@ public class RoomType {
 
     @Override
     public String toString(){
-        String result = "";
-        result += roomTypeId + ' ' + roomTypeName + " " + tariff;
+        StringBuilder result = new StringBuilder();
+        result.append(roomTypeId).append(' ').append(roomTypeName).append(" ").append(tariff);
         for(String amenity: amenities){
-            result += " " + amenity;
+            result.append(" ").append(amenity);
         }
-        return result + "\n";
+        return result.append("\n").toString();
     }
 }

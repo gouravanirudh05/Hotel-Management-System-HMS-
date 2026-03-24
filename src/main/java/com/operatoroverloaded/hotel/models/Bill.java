@@ -164,12 +164,13 @@ public class Bill {
 
     @Override
     public String toString() {
-        String str = "Bill ID: " + billId + "\nAmount: " + amount + "\nItems:\n";
+        StringBuilder str = new StringBuilder("Bill ID: ");
+        str.append(billId).append("\nAmount: ").append(amount).append("\nItems:\n");
         for (int i = 0; i < purchased.size(); i++) {
-            str += purchased.get(i) + " " + purchasedList.get(i) + " " + quantity.get(i) + "\n";
+            str.append(purchased.get(i)).append(" ").append(purchasedList.get(i)).append(" ").append(quantity.get(i)).append("\n");
         }
-        str += "Generated on: " + generatedOn.getDateString() + " " + generatedOn.getTimeString() + "\n";
-        str += "Payed on: " + payedOn.getDateString() + " " + payedOn.getTimeString() + "\n";
-        return str;
+        str.append("Generated on: ").append(generatedOn.getDateString()).append(" ").append(generatedOn.getTimeString()).append("\n");
+        str.append("Payed on: ").append(payedOn.getDateString()).append(" ").append(payedOn.getTimeString()).append("\n");
+        return str.toString();
     }
 }
