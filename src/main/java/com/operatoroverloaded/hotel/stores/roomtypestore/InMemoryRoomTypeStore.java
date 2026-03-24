@@ -50,8 +50,8 @@ public class InMemoryRoomTypeStore extends RoomTypeStore {
     }
     
     public  RoomType findRoomType(String roomTypeId){
+        // ⚡ Bolt: Removed blocking System.err.println logging from inner loop to prevent performance degradation and excess I/O operations
         for(RoomType r: roomTypes){
-            System.err.println(roomTypeId+" "+r.getRoomTypeId());
             if(r.getRoomTypeId().equals(roomTypeId)){
                 return r;
             }
@@ -74,10 +74,11 @@ public class InMemoryRoomTypeStore extends RoomTypeStore {
 
     @Override
     public String toString(){
-        String result = "";
+        // ⚡ Bolt: Replaced string concatenation with StringBuilder inside loop to avoid unnecessary object allocation and improve execution time
+        StringBuilder result = new StringBuilder();
         for(RoomType type: roomTypes){
-            result += type;
+            result.append(type);
         }
-        return result;
+        return result.toString();
     }
 }
