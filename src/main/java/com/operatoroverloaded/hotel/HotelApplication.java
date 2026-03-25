@@ -104,56 +104,58 @@ public class HotelApplication {
             @Override
             public void run(){
                 System.out.println("Saving data...");
-                String totalError = "";
+                // Optimization: Use StringBuilder instead of String concatenation (+=)
+                // across multiple sequential try-catch blocks to reduce object allocations and GC pressure.
+                StringBuilder totalError = new StringBuilder();
                 try {
                     DishStore.getInstance().saveToFile();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     BillStore.getInstance().save();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     RoomStore.getInstance().save();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     RoomTypeStore.getInstance().save();
                 }catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }  
                 try {
                     LogonStore.getInstance().save();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     StaffStore.getInstance().saveToFile();;
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     TableStore.getInstance().saveToFile();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     HotelCustomerStore.getInstance().storeToFile();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     RestaurantCustomerStore.getInstance().storeToFile();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
                 try {
                     ReservationStore.getInstance().save();
                 } catch (Exception e) {
-                    totalError += e.getMessage() + "\n";
+                    totalError.append(e.getMessage()).append("\n");
                 }
             }
         },0,5000);

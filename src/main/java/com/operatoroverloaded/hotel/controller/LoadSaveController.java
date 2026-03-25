@@ -46,113 +46,117 @@ public class LoadSaveController {
     }
     @GetMapping("/loadall")
     public ResponseEntity<?> loadAll() {
-        String totalError = "";
+        // Optimization: Use StringBuilder instead of String concatenation (+=)
+        // across multiple sequential try-catch blocks to reduce object allocations and GC pressure.
+        StringBuilder totalError = new StringBuilder();
         // try {
         //     staff.loadFromFile();
         // } catch (Exception e) {
-        //     totalError += e.getMessage() + "\n";
+        //     totalError.append(e.getMessage()).append("\n");
         // }
         try {
             hotelCustomerStore.loadFromFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         } 
         try {
             restaurantCustomerStore.loadFromFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         System.out.println("CHECK");
         try {
             billStore.load();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             roomStore.load();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             roomTypeStore.load();
             System.out.println("Room type data loaded successfully");
         }catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }  
         try {
             logonStore.load();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             dishStore.loadFromFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             tableStore.loadFromFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
-        if (totalError.isEmpty()) {
+        if (totalError.length() == 0) {
             return ResponseEntity.ok().body("All data loaded successfully");
         } else {
-            return ResponseEntity.status(500).body(totalError);
+            return ResponseEntity.status(500).body(totalError.toString());
         }
     }
     @GetMapping("/saveall")
     public ResponseEntity<?> saveAll() {
-        String totalError = "";
+        // Optimization: Use StringBuilder instead of String concatenation (+=)
+        // across multiple sequential try-catch blocks to reduce object allocations and GC pressure.
+        StringBuilder totalError = new StringBuilder();
         try{
             staff.saveToFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             tableStore.saveToFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             hotelCustomerStore.storeToFile();
             System.out.println("Printed IG");
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         // try {
         //     restaurantCustomerStore.storeToFile();
         // } catch (Exception e) {
-        //     totalError += e.getMessage() + "\n";
+        //     totalError.append(e.getMessage()).append("\n");
         // }
         try {
             roomStore.save();
         }catch(Exception e) {            
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             billStore.save();            
         }catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }        
         try {                        
             logonStore.save();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             roomTypeStore.save();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
         try {
             dishStore.saveToFile();
         } catch (Exception e) {
-            totalError += e.getMessage() + "\n";
+            totalError.append(e.getMessage()).append("\n");
         }
-        if (totalError.isEmpty()) {
+        if (totalError.length() == 0) {
             return ResponseEntity.ok().body("All data saved successfully");
         }   else {
-            return ResponseEntity.status(500).body(totalError);
+            return ResponseEntity.status(500).body(totalError.toString());
         }
     }
 }
